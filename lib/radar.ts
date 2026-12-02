@@ -192,14 +192,17 @@ function chainName(p: SnapshotProtocol): string {
 function capitalNeeded(tvlUsd: number): number {
   if (tvlUsd >= 5_000_000_000) return 250;
   if (tvlUsd >= 1_000_000_000) return 150;
+  if (tvlUsd >= 250_000_000) return 120;
   if (tvlUsd >= 100_000_000) return 100;
+  if (tvlUsd >= 25_000_000) return 75;
   return 50;
 }
 
 /** How long to hold so two snapshots see the activity; younger protocols need longer. */
 function holdWindow(ageDays: number | null): number {
   if (ageDays === null) return 30;
-  if (ageDays < 180) return 60;
+  if (ageDays < 90) return 60;
+  if (ageDays < 180) return 55;
   if (ageDays < 365) return 45;
   return 30;
 }
