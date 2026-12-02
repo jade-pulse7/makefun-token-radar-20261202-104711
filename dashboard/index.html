@@ -3,66 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar - pre-token protocols ranked by implied launch value</title>
+<title>Token launch radar — pre-token protocols ranked</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="top">
+<header class="bar">
   <div class="brand">
-    <span class="dot"></span>
-    <h1>TOKEN&nbsp;RADAR</h1>
-    <span class="tag" id="tag">loading</span>
+    <span class="mark"></span>
+    <div>
+      <h1>Token launch radar</h1>
+      <p id="tagline">Loading the sealed snapshot…</p>
+    </div>
   </div>
-  <dl class="meta" id="meta"></dl>
+  <dl class="facts" id="facts"></dl>
 </header>
-<section class="kpis" id="kpis" aria-label="Headline figures"></section>
-<section class="controls" aria-label="Filters">
-  <label class="field">
-    <span>Search</span>
-    <input id="q" type="search" placeholder="protocol, category or chain" autocomplete="off">
-  </label>
-  <label class="field">
-    <span>Category</span>
-    <select id="cat"><option value="all">All categories</option></select>
-  </label>
-  <label class="field">
-    <span>Sort by</span>
-    <select id="sort">
-      <option value="implied">Implied value</option>
-      <option value="tvl">TVL</option>
-      <option value="gain">7d change</option>
-      <option value="age">Age</option>
-    </select>
-  </label>
-  <div class="seg" role="tablist" aria-label="Row set">
-    <button id="tab-early" class="on" role="tab" aria-selected="true">Pre-token (160)</button>
-    <button id="tab-live" role="tab" aria-selected="false">Set aside (24)</button>
-  </div>
-</section>
-<main id="app" class="split">
-  <div class="tablewrap">
-    <table id="board">
+
+<main>
+  <section class="controls">
+    <label class="field">
+      <span>Search</span>
+      <input id="q" type="search" placeholder="protocol, slug, chain" autocomplete="off">
+    </label>
+    <label class="field">
+      <span>Category</span>
+      <select id="cat"><option value="">All categories</option></select>
+    </label>
+    <label class="field">
+      <span>Chain</span>
+      <select id="chain"><option value="">All chains</option></select>
+    </label>
+    <label class="field">
+      <span>Sort</span>
+      <select id="sort">
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="growth">7d growth</option>
+        <option value="age">Youngest</option>
+        <option value="watch">Watchlist first</option>
+      </select>
+    </label>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-view="board" role="tab">Board</button>
+      <button class="tab" data-view="live" role="tab">Live tokens</button>
+      <button class="tab" data-view="model" role="tab">Model</button>
+    </div>
+  </section>
+
+  <p class="count" id="count"></p>
+
+  <section id="view-board" class="panel">
+    <table class="board">
       <thead>
         <tr>
           <th class="num">#</th>
           <th>Protocol</th>
           <th>Category</th>
-          <th>Chains</th>
           <th class="num">TVL</th>
           <th class="num">7d</th>
-          <th class="num">Implied launch</th>
+          <th class="num">Age</th>
+          <th class="num">Implied value</th>
+          <th class="num">x</th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>
     </table>
-    <p class="empty" id="empty" hidden>No protocol matches this filter.</p>
-  </div>
-  <aside id="detail" class="detail" aria-live="polite">
-    <p class="hint">Pick a protocol to see the model's inputs and the steps to farm it.</p>
-  </aside>
+  </section>
+
+  <section id="view-live" class="panel hidden">
+    <table class="board">
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Protocol</th>
+          <th>Category</th>
+          <th class="num">Market cap</th>
+          <th class="num">TVL</th>
+          <th class="num">7d</th>
+        </tr>
+      </thead>
+      <tbody id="live-rows"></tbody>
+    </table>
+  </section>
+
+  <section id="view-model" class="panel hidden">
+    <h2>The house model</h2>
+    <p class="prose">
+      Every pre-token protocol is scored by one function, never by name. The figures below are the
+      constants the board runs with, taken from the snapshot's own record of the competition.
+    </p>
+    <pre id="model-json" class="code"></pre>
+  </section>
 </main>
-<footer class="foot" id="foot"></footer>
-<script src="../data.js"></script>
+
+<aside id="drawer" class="drawer hidden" aria-live="polite">
+  <button id="close" class="close" aria-label="Close">×</button>
+  <div id="drawer-body"></div>
+</aside>
+
+<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
